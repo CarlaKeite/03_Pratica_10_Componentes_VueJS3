@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <title>Computed - Contando Itens</title>
+  <script src="https://unpkg.com/vue@3"></script>
+  <style>
+    .fruta {
+      margin: 5px;
+      padding: 8px;
+      border: 1px solid #aaa;
+      border-radius: 4px;
+      background-color: #f1f8e9;
+      width: 200px;
+    }
+  </style>
+</head>
+<body>
+  <div id="app">
+    <h2>Frutas (Total: {{ totalFrutas }})</h2>
+
+    <div v-for="fruta in frutas" :key="fruta" class="fruta">
+      {{ fruta }}
+    </div>
+
+    <input v-model="novaFruta" placeholder="Adicionar fruta" />
+    <button @click="adicionarFruta">Adicionar</button>
+  </div>
+
+  <script>
+    const app = Vue.createApp({
+      data() {
+        return {
+          frutas: ['Maçã', 'Banana', 'Pera'],
+          novaFruta: ''
+        };
+      },
+      computed: {
+        totalFrutas() {
+          return this.frutas.length;
+        }
+      },
+      methods: {
+        adicionarFruta() {
+          if (this.novaFruta.trim() !== '') {
+            this.frutas.push(this.novaFruta.trim());
+            this.novaFruta = '';
+          }
+        }
+      }
+    });
+
+    app.mount('#app');
+  </script>
+</body>
+</html>
